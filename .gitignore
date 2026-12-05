@@ -9,3 +9,6 @@ CONTEXT.md
 
 # Not published — staged accidentally once, keep out of add -A
 authorship-meter-playbook.md
+
+# Private backlog — names private projects; open work lives here, not in the public repo
+BACKLOG.md
