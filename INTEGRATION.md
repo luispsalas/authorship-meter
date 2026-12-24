@@ -63,16 +63,17 @@ the build), and let it produce the JSON. `method: llm-assisted` is the encourage
 default (SPEC §1, principle 6) — the model assesses, the author confirms or
 contests before it ships.
 
-Required for v1.1 validity (SPEC §6.3): `assessed_at` and `subject.version`
-(commit SHA, semver, or date — whatever identifies the state assessed).
+Required from v1.1 on (SPEC §6.3): `assessed_at` and `subject.version`. The version is
+a commit SHA, a semver or a date, and it names the state of the work that was assessed.
+Do not use the commit that adds the declaration.
 Recommended: `subject.source` (the repo, so the declaration link in §6.2 resolves).
 
 ---
 
 ## 3a. Recommended standard — host the declaration, reference it (the "badge" model)
 
-Established across the first adoptions (live-visuals, ai-governance-scorecard,
-Aug 2026). Treat the declaration as an **independent, hosted artifact** — like a
+Established across the first adoptions (live-visuals, ai-governance-scorecard and
+applied-ai-concepts, Aug 2026). Treat the declaration as an **independent, hosted artifact** — like a
 Credly badge — that the project *references*, rather than embedding the widget in
 the product. This keeps the declaration in one place (no drift), keeps built apps
 untouched, and works the same for a repo whose only face is a README.
@@ -122,6 +123,10 @@ Minimal dedicated-page shell:
   <script src="https://luispsalas.github.io/authorship-meter/authorship-meter.js" defer></script>
 </head>
 <body>
+  <h1>Authorship of <project name></h1>
+  <p><One line saying what the project is.> <a href="<link to the work>">Open the project</a>.</p>
+  <p>How it was made, by stage, using the
+    <a href="https://github.com/luispsalas/authorship-meter">Authorship Meter</a>.</p>
   <authorship-meter src="authorship.json"></authorship-meter>
 </body>
 </html>
@@ -191,26 +196,22 @@ If parts of the page differ, mark each part:
 
 ## 6. Worked example — live-visuals
 
-[live-visuals](https://github.com/luispsalas/live-visuals) is a Vite app (control
-panel + output window as separate build entries) deployed to GitHub Pages via
-Actions. Its `public/` directory is copied straight into the built site without
-processing — the standard Vite passthrough — so static files dropped there need no
-build-config change and land at the site root.
+[live-visuals](https://github.com/luispsalas/live-visuals) is a Vite app deployed to
+GitHub Pages. It was the first project to adopt the meter, in August 2026.
 
-- **`public/authorship.json`** — the declaration. Not written yet (§3 applies:
-  needs an actual assessment against live-visuals' build history, which this guide
-  does not have).
-- **`public/authorship.html`** — a dedicated page (§1: the README is GitHub-rendered
-  Markdown, so the widget can't live there), served at
-  `https://luispsalas.github.io/live-visuals/authorship.html` once built.
-- **README.md** — intro line after the header image, before "## Start here"; an
-  `## Authorship` section before `## Licence`, matching the doc's existing rhythm of
-  closing meta-sections (Privacy & security, Credits, Licence).
-- **`subject.type`**: `"code"` fits best — the primary artifact is the application,
-  not a content site, even though it's browsed via a Pages URL. Judgment call, noted
-  here so a future re-assessment doesn't second-guess it without reason.
-- **Component**: linked (§2), not vendored — matches the project's WIP status.
+- **Where the declaration lives:** on the meter's own site, as
+  [`declarations/live-visuals.html`](https://luispsalas.github.io/authorship-meter/declarations/live-visuals.html)
+  and its `.json` file (§3a). A first attempt put both files in the app's `public/`
+  directory, so the authorship page shipped inside the app's own deployment. That
+  was reverted the same day.
+- **What the project carries:** a line near the top of its README and an
+  `## Authorship` section near the foot. Both lead to the hosted page.
+- **`subject.type`:** `"code"`, because the work is the application, even though people
+  open it at a web address.
+- **`subject.version`:** `09c047c`, the commit that was assessed. The commits that added
+  the README section came later and are not part of what the declaration describes.
+- **What still goes stale:** the README also shows a static image of the reading, which
+  has to be made again after each re-assessment.
 
-Ready-to-paste file contents and the exact README diff are drafted per-session
-rather than duplicated here, since they depend on the live-visuals declaration not
-yet existing.
+The [field report](feedback/live-visuals-integration.md) covers what worked and what
+caused friction.

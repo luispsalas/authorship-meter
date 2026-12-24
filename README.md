@@ -128,7 +128,11 @@ temptation to credit yourself a little too generously.
 Real projects carrying a live declaration:
 
 - **[Live Audio-Reactive Visuals](https://luispsalas.github.io/authorship-meter/declarations/live-visuals.html)** — a browser VJ instrument (an agentically-built app: mostly AI-produced under close human direction).
-- **[AI Metrics Catalog](https://luispsalas.github.io/authorship-meter/declarations/ai-governance-scorecard.html)** — a reference catalog (human-authored content delivered through a generated page).
+- **[Applied AI Concepts](https://luispsalas.github.io/authorship-meter/declarations/applied-ai-concepts.html)** — a sourced wiki on AI literacy and governance (written by models from the author's briefs and rulings, and re-assessed as the way of working changed).
+
+An older declaration is kept for the
+[AI Metrics Catalog](https://luispsalas.github.io/authorship-meter/declarations/ai-governance-scorecard.html),
+a project retired in October 2026.
 
 ---
 

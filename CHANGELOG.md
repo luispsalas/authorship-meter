@@ -18,6 +18,12 @@ spec, schema, or level→share mapping.
 - SPEC §11.4 and INTEGRATION §5a cover the group's `ai-disclosure` HTML tag: how it
   differs from a declaration, why its value cannot be derived from a reading, and
   where to put it.
+- SPEC §6.4 and ASSESSMENT cover the case where the assessing model also made the work,
+  and tell it to ask whether the declarer checked the work or only approved it.
+- `subject.version` is defined as the state assessed, never the commit that adds the
+  declaration.
+- INTEGRATION's page template says what the project is and links to it, and its worked
+  example now describes the adoption that shipped.
 - `INTEGRATION.md` — guide for adding the meter to an existing project: where the
   live widget can and cannot run (a GitHub-rendered README strips `<script>`), link
   vs. vendor, and a worked example.

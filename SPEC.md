@@ -177,7 +177,7 @@ A declaration is a JSON object, conventionally `authorship.json`, validated agai
 | `subject.type` | yes | `article` · `site` · `code` · `video` · `audio` · `image` · `deck` · `dataset` · `other` |
 | `subject.url` | no | Canonical location of the work (where a reader finds it). |
 | `subject.source` | recommended | Where the work and its declaration live — repo or project page. The per-instance "source of the effort" (§6.2). |
-| `subject.version` | **yes (v1.1)** | The state of the work this declaration describes — a git SHA, semver, or date. Makes the claim *scoped*. |
+| `subject.version` | **yes (v1.1)** | The state of the work this declaration describes — a git SHA, semver, or date. Use the state that was assessed, not the commit that adds the declaration. Makes the claim *scoped*. |
 | `subject.updated` | no | When the work was last materially changed. Enables staleness detection (§6.3). |
 | `subject.c2pa_manifests` | no (v1.2) | Links to the C2PA records of files in this work, each with `url`, `sha256` and an optional `label` (§11.1). |
 | `assessed_at` | **yes (v1.1)** | ISO date the declaration was made or last revised. Makes the claim *current*. Do not confuse with `subject.date`/`updated`, which are about the work. |
@@ -256,6 +256,12 @@ is **not** a date on which anyone independently validated the claim. Label it
 third-party review (`method: third-party`). Calling a self- or LLM-assisted
 declaration "validated" overclaims — precisely the drift this format exists to
 prevent.
+
+**When the assessor also made the work.** In agentic projects the model that writes the
+declaration is often the model that did the production. It is then no outside assessor,
+and it may describe its own part as larger or tidier than it was. The person's
+confirmation carries more weight in that case. Check each stage note against what you
+remember deciding, changing and checking yourself.
 
 ---
 

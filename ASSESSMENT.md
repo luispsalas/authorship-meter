@@ -29,6 +29,11 @@ whatever is missing:
 - Who checked it — facts, tests, links, claims — and how?
 - Which models or tools were materially involved?
 
+**If you also produced the work, say so.** You are then describing your own part, and you
+may make it look larger or tidier than it was. Ask the declarer to correct each stage
+note before accepting the reading. Ask in particular whether they checked the work or
+only approved it, because project records rarely show the difference.
+
 **Do not infer answers from the artifact alone.** Polished prose is not evidence of
 AI production, and rough prose is not evidence of human production. If you have only
 the artifact and no process account, say so and stop — an unsourced declaration is
@@ -139,7 +144,8 @@ Output the JSON, then verify:
 - [ ] `tools` lists models that materially contributed.
 - [ ] `method` is `llm-assisted` when you produced this declaration.
 - [ ] `assessed_at` is today's date, and `subject.version` identifies the state of
-      the work you assessed (a commit SHA, semver, or date) — SPEC §6.3.
+      the work you assessed (a commit SHA, semver, or date) — SPEC §6.3. It is not the
+      commit that adds the declaration.
 - [ ] `subject.source` points to where the work and this declaration live, if known.
 - [ ] Any non-default `weights` are stated with the profile name.
 - [ ] If the declarer says a file in the work carries C2PA Content Credentials, set
