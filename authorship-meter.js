@@ -1,6 +1,6 @@
 /*!
  * Authorship Meter — a disclosure widget for human/AI contribution.
- * Spec v1.1 · self-contained custom element · no dependencies.
+ * Spec v1.2 · self-contained custom element · no dependencies.
  *
  *   <authorship-meter src="authorship.json"></authorship-meter>
  *
@@ -211,6 +211,7 @@
       text-decoration: none;
     }
     .links a:hover { color: var(--am-fg); text-decoration: underline; }
+    .creds a { color: inherit; }
 
     .toggle {
       appearance: none;
@@ -386,6 +387,13 @@
         d.weights?.profile && d.weights.profile !== 'equal' ? `${esc(d.weights.profile)} weighting` : '',
       ].filter(Boolean).join(' · ');
 
+      // File credentials — SPEC §11.1. Links only: nothing here checks the hash
+      // or the signature, so the wording must never suggest verification.
+      const creds = (Array.isArray(d.subject?.c2pa_manifests) ? d.subject.c2pa_manifests : [])
+        .filter((m) => /^https?:\/\//i.test(m?.url || ''))
+        .map((m, i) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label || `File ${i + 1}`)} ↗</a>`)
+        .join(' · ');
+
       this.#root.innerHTML = `
         <style>${CSS}</style>
         <div class="card" role="group" aria-label="Authorship: ${esc(s.band)}, ${s.aiShare}% AI contribution, ${esc(methodLabel)}">
@@ -407,6 +415,7 @@
           </button>
           ${open ? `<div class="stages">${stages}</div>` : ''}
           ${open && meta ? `<p class="meta">${meta}</p>` : ''}
+          ${open && creds ? `<p class="meta creds">File credentials (not checked here): ${creds}</p>` : ''}
           <p class="disclaimer">A declaration is a claim by its declarer — not independently verified, not an endorsement.</p>
         </div>`;
 

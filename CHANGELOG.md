@@ -46,6 +46,25 @@ spec, schema, or level→share mapping.
   format can assert about itself. It's now grounded in method: a structured,
   LLM-assisted assessment against published criteria.
 
+## [1.2.0] — 2026-12-24
+
+One optional field that links a declaration to file-level provenance. Additive: every
+v1.0 and v1.1 declaration keeps its reading and its validity.
+
+### Added
+- **`subject.c2pa_manifests`** (SPEC §11.1): a list of links to the C2PA records of
+  files in the work, each with a required SHA-256 and an optional label. It never
+  affects the reading, and the component does not verify it.
+- The component lists these links in the expanded breakdown as "File credentials (not
+  checked here)".
+- `examples/credentials.json`, an illustrative declaration that uses the field.
+
+### Changed
+- SPEC §11 describes C2PA's AI disclosure assertion, which can state one level of human
+  oversight per file. The earlier text said a file record could not say whether a
+  person directed the tool.
+- SPEC's header no longer says the component and schema implement v1.0.
+
 ## [1.1.0] — 2026-08-04
 
 Provenance, validity, and a revision model — what a public claim needs. Additive:

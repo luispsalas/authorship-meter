@@ -142,6 +142,10 @@ Output the JSON, then verify:
       the work you assessed (a commit SHA, semver, or date) — SPEC §6.3.
 - [ ] `subject.source` points to where the work and this declaration live, if known.
 - [ ] Any non-default `weights` are stated with the profile name.
+- [ ] If the declarer says a file in the work carries C2PA Content Credentials, set
+      `version` to `"1.2"` and list it in `subject.c2pa_manifests` with a SHA-256
+      computed from the file (SPEC §11.1). Never invent a URL or a hash, and never
+      change a level because of the record.
 
 Then report the composite, the AI share, and the band label — and say in one line
 whether the band matches the intuitive story of how the work was made. If it does

@@ -1,4 +1,4 @@
-# Authorship Meter — Specification v1.1
+# Authorship Meter — Specification v1.2
 
 A disclosure format for describing how a piece of work was made: what a human
 contributed, what an AI contributed, and at which point in the process.
@@ -6,14 +6,15 @@ contributed, what an AI contributed, and at which point in the process.
 The meter is **ball-park by design**. It answers "roughly how was this made?" — not
 "exactly how many words did the model write?"
 
-> **v1.1 adds** the provenance and validity a public claim needs — *when* it was
-> assessed, *who* claims it, *how* (self / LLM / third-party), *which version* of
-> the work it describes — plus a placement standard for embedding it, and a
-> revision model so a declaration stays true as the work changes. It does **not**
-> change the stage set, the level→share mapping, or the band boundaries, so a v1.0
-> declaration still renders correctly. *Implementation status:* the spec is v1.1;
-> the published component and `authorship.schema.json` currently implement v1.0.
-> Migration is tracked in the project backlog.
+> **v1.2 adds** one optional field, `subject.c2pa_manifests`, which points from a
+> declaration to the signed file records (C2PA) of the work's files (§11.1). Every
+> v1.0 and v1.1 declaration keeps its reading and its validity.
+>
+> **v1.1 added** the provenance and validity a public claim needs: when it was
+> assessed, who claims it, how it was arrived at, and which version of the work it
+> describes. It also added the placement standard and the revision model. Neither
+> release changes the stage set, the level→share mapping, or the band boundaries.
+> The component and `authorship.schema.json` implement v1.2.
 
 ---
 
@@ -157,6 +158,7 @@ A declaration is a JSON object, conventionally `authorship.json`, validated agai
 | `subject.source` | recommended | Where the work and its declaration live — repo or project page. The per-instance "source of the effort" (§6.2). |
 | `subject.version` | **yes (v1.1)** | The state of the work this declaration describes — a git SHA, semver, or date. Makes the claim *scoped*. |
 | `subject.updated` | no | When the work was last materially changed. Enables staleness detection (§6.3). |
+| `subject.c2pa_manifests` | no (v1.2) | Links to the C2PA records of files in this work, each with `url`, `sha256` and an optional `label` (§11.1). |
 | `assessed_at` | **yes (v1.1)** | ISO date the declaration was made or last revised. Makes the claim *current*. Do not confuse with `subject.date`/`updated`, which are about the work. |
 | `stages` | yes | All five stages, each with a `level` (1–5) and optional `note`. |
 | `weights` | no | Per-stage overrides. Omit for equal weighting. |
@@ -342,8 +344,44 @@ headline. Custom weights are permitted; undisclosed custom weights are not.
 The declaration is intended to be compatible with, not a replacement for,
 provenance standards that operate at the file level (C2PA Content Credentials and
 similar). Those record *what happened to a file*; this records *how a work was
-made*. A future revision may define a mapping between the two — see the project
-backlog for a proposed `subject.c2pa_manifest`-style reference field.
+made*.
+
+The two can overlap. Since version 2.4, C2PA has an optional AI disclosure
+assertion with a human oversight level (`fully_autonomous`, `prompt_guided` or
+`human_validated`). It gives one value for a file. It does not separate the five
+stages or say how the work was shared between person and model.
+
+**Linking the two.** A file's C2PA record is easily lost when the file is re-saved
+or re-uploaded. A declaration can point at the record with
+`subject.c2pa_manifests`:
+
+```json
+"c2pa_manifests": [
+  {
+    "url": "https://example.org/credentials/hero.png.c2pa",
+    "sha256": "cdc3d754f580bc4142cee3f7ed77b8fdc74d1718fdee5c37c862115e9372a890",
+    "label": "Hero image"
+  }
+]
+```
+
+- `url` is either a standalone manifest store (`.c2pa`) or a file that embeds one.
+  Point at a stable copy. A page or file that changes often breaks its hash on
+  every edit.
+- `sha256` is required. It is the hash of the bytes served at `url`, in lowercase
+  hex. If it no longer matches, those bytes are not the ones declared, which is
+  what happens when a file is edited or its record is stripped.
+- `label` says which part of the work the file is.
+
+Three rules keep the link honest:
+
+1. **It never changes the reading.** No level, share or band is derived from it.
+2. **It is not verification.** The component shows the links without checking the
+   hash, the signature or the signer. Use a C2PA validator for that.
+3. **Its absence means nothing.** Most works have no C2PA record.
+
+A C2PA record can carry personal details such as a name or a location. Read it
+before linking to it.
 
 ### 11.2 Watermarking and detection
 
@@ -355,10 +393,11 @@ this format does:
 
 - **Detection** — *"did this artifact pass through model X?"* Narrow, objective,
   machine-checked, per-artifact, and specific to one provider's tooling. It cannot
-  say what proportion of the work a tool produced, at which stage, or whether a
-  person directed it — a detector can't distinguish "the model wrote a paragraph"
-  from "the model proofread one," and it says nothing at all about Conception,
-  Structure, or Curation.
+  say what proportion of the work a tool produced or at which stage. A detector
+  can't distinguish "the model wrote a paragraph" from "the model proofread one,"
+  and it says nothing at all about Conception, Structure, or Curation. A signed file
+  record may state a level of human oversight (§11.1), but only as one value for the
+  whole file.
 - **Disclosure** (this format) — *"how was this work made, by whom, at which stage,
   to what degree?"* Broad, human-declared, structured across five stages, and
   tool-agnostic.
@@ -393,6 +432,8 @@ version it follows.
 - **Major bump** — a change that silently alters an existing declaration's headline:
   adding or removing a stage, changing the level→share mapping, or moving band
   boundaries. None of these happened in v1.1.
+- **Minor bump (v1.1 → v1.2)** — additive: the optional `subject.c2pa_manifests`. A
+  declaration needs `version: "1.2"` only if it uses that field.
 - **Minor bump (v1.0 → v1.1)** — additive: new fields (`assessed_at`,
   `subject.version`, `subject.source`, `subject.updated`, `history`), the provenance
   and placement standards, and the revision model. A v1.0 declaration still renders;

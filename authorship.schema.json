@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://luispsalas.github.io/authorship-meter/authorship.schema.json",
   "title": "Authorship Meter Declaration",
-  "description": "Declares how a work was made across five process stages, on a five-level human-to-AI scale. Spec v1.1 adds provenance (assessed_at, subject.version) required for a declaration to be valid under SPEC.md §6.3.",
+  "description": "Declares how a work was made across five process stages, on a five-level human-to-AI scale. Spec v1.1 adds provenance (assessed_at, subject.version) required for a declaration to be valid under SPEC.md §6.3. Spec v1.2 adds the optional subject.c2pa_manifests (SPEC.md §11.1).",
   "type": "object",
   "required": ["version", "subject", "stages"],
   "additionalProperties": false,
@@ -11,7 +11,7 @@
     "version": {
       "type": "string",
       "description": "Spec version this declaration follows.",
-      "enum": ["1.0", "1.1"]
+      "enum": ["1.0", "1.1", "1.2"]
     },
     "subject": {
       "type": "object",
@@ -46,6 +46,35 @@
           "type": "string",
           "format": "date",
           "description": "v1.0 field: date the work was completed. Superseded by subject.version/updated; kept for backward compatibility."
+        },
+        "c2pa_manifests": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Optional pointers to the C2PA manifests of files in this work (SPEC §11.1). Evidence about files, never an input to the reading. Requires version 1.2.",
+          "items": {
+            "type": "object",
+            "required": ["url", "sha256"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://",
+                "description": "A standalone C2PA Manifest Store (.c2pa), or a file that embeds one. Point at a stable copy."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "description": "SHA-256 of the bytes served at url, in lowercase hex. A mismatch means those bytes are not the ones declared."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "Which part of the work the file is."
+              }
+            }
+          }
         }
       }
     },
@@ -131,7 +160,7 @@
   "allOf": [
     {
       "if": {
-        "properties": { "version": { "const": "1.1" } }
+        "properties": { "version": { "enum": ["1.1", "1.2"] } }
       },
       "then": {
         "required": ["assessed_at"],
@@ -139,6 +168,16 @@
           "subject": {
             "required": ["name", "type", "version"]
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "version": { "enum": ["1.0", "1.1"] } }
+      },
+      "then": {
+        "properties": {
+          "subject": { "not": { "required": ["c2pa_manifests"] } }
         }
       }
     }

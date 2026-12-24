@@ -8,7 +8,7 @@ the stages of the process, not a single guessed number.
 
 **[Live demo](https://luispsalas.github.io/authorship-meter/)** · [Add it to your project](#add-it-to-your-project) · [Spec](SPEC.md)
 
-> **Work in progress** — a voluntary disclosure, not a regulatory filing (see [what this is *not*](#what-this-is-not)). The format is at spec v1.1 and still evolving; changes are logged in [CHANGELOG.md](CHANGELOG.md).
+> **Work in progress** — a voluntary disclosure, not a regulatory filing (see [what this is *not*](#what-this-is-not)). The format is at spec v1.2 and still evolving; changes are logged in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
