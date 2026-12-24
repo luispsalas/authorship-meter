@@ -158,6 +158,37 @@ project changes materially.
 
 ---
 
+## 5a. Optional: the `ai-disclosure` HTML tag
+
+A page can also carry the machine-readable tag proposed by a
+[W3C Community Group](https://www.w3.org/community/reports/ai-content-disclosure/CG-FINAL-ai-content-disclosure-20261009/).
+It describes the page's text only, so choose its value separately from the meter
+([SPEC §11.4](SPEC.md#114-the-ai-disclosure-html-tag)).
+
+If one value fits all the text on the page, put a single tag in the `<head>`:
+
+```html
+<meta name="ai-disclosure" content="ai-assisted">
+```
+
+If parts of the page differ, mark each part:
+
+```html
+<article ai-disclosure="human-only">…</article>
+<aside ai-disclosure="ai-assisted">…</aside>
+```
+
+- **The meter's own notes are text too.** With `method: "llm-assisted"`, a model
+  drafted them. A page-wide `human-only` would cover them and be wrong, so mark the
+  `<article>` instead. Marking the `<authorship-meter>` element has no effect on the
+  notes, because they sit in a shadow root and the tag's rules do not look past it.
+- **Nothing may read it yet.** The report does not claim browser support, and an HTML
+  validator may reject the new attribute.
+- **Keep it current.** An AI edit made after your review makes `ai-assisted` untrue
+  until someone reviews the text again.
+
+---
+
 ## 6. Worked example — live-visuals
 
 [live-visuals](https://github.com/luispsalas/live-visuals) is a Vite app (control

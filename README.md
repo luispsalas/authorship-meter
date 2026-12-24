@@ -47,6 +47,11 @@ can corroborate, but never replace. Full comparison, including why this isn't a
 substitute for regulatory compliance, is in
 [SPEC §11](SPEC.md#11-relationship-to-other-schemes-and-regulation).
 
+A W3C community group has also proposed an HTML tag that tells software how AI was
+involved in a page's text. A page can carry both, but the tag's value cannot be read
+off the meter. [SPEC §11.4](SPEC.md#114-the-ai-disclosure-html-tag) explains the
+difference.
+
 ---
 
 ## What this is *not*
@@ -91,6 +96,9 @@ maps to a fixed human/AI share:
 The five stage-levels are averaged into one **composite**, which lands in a plain-English band:
 *Human authored* → *Human-led, AI-assisted* → *Co-created* → *AI-led, human-directed*
 → *AI-generated, human-verified*. That band is the headline; the per-stage bars are the evidence.
+
+The percentage beside the band is a drawing of those levels, not a count of words or
+lines. [SPEC §4.3](SPEC.md#43-what-the-percentage-means) explains why.
 
 **One rule that never bends:** someone has to be accountable for checking the work.
 There's no "fully AI" option for Verification — **a person always signs off**, and

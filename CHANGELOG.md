@@ -13,6 +13,11 @@ Adoption and tooling changes since v1.1, not yet a version bump — no change to
 spec, schema, or level→share mapping.
 
 ### Added
+- SPEC §4.3 explains what the percentage means and answers the case against
+  percentages made by a W3C community group.
+- SPEC §11.4 and INTEGRATION §5a cover the group's `ai-disclosure` HTML tag: how it
+  differs from a declaration, why its value cannot be derived from a reading, and
+  where to put it.
 - `INTEGRATION.md` — guide for adding the meter to an existing project: where the
   live widget can and cannot run (a GitHub-rendered README strips `<script>`), link
   vs. vendor, and a worked example.

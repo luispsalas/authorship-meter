@@ -115,6 +115,27 @@ showing AI share alone reads as advocacy rather than disclosure.
 
 The band is the headline. The bar is the texture. The stage rows are the evidence.
 
+### 4.3 What the percentage means
+
+The percentage is a drawing of the five declared levels. It is not a measurement of
+the work, and it does not count words, lines or hours.
+
+A W3C community group considered a percentage of AI authorship for its own HTML
+disclosure format and [decided against it](https://www.w3.org/community/reports/ai-content-disclosure/CG-FINAL-ai-content-disclosure-20261009/#disclosure-values).
+Its reason was that a consistent measure needs an agreed numerator (what counts as
+AI-authored) and an agreed denominator (what is being measured). That objection is
+sound, and this format does not claim to have solved it. It avoids the problem by
+never asking anyone for a percentage. The declarer picks a named level for each
+stage, and the formula above turns those levels into a bar.
+
+Two consequences follow:
+
+- **The number is coarse.** With equal weights it moves in steps of 5 points, and
+  moving one stage by one level moves it by one step. A difference that small
+  between two works says very little.
+- **The number is easy to misread on its own.** "60% AI" sounds like a share of the
+  text. Give the band with it, and link to the stage rows.
+
 ---
 
 ## 5. Declaration format
@@ -421,6 +442,35 @@ or equivalent obligations, and should never be represented as doing so.** What i
 does is address transparency and accountability at a process level — whose idea,
 who structured it, who checked it — that regulation aimed at marking AI output does
 not reach.
+
+### 11.4 The `ai-disclosure` HTML tag
+
+[AI Content Disclosure for HTML](https://www.w3.org/community/reports/ai-content-disclosure/CG-FINAL-ai-content-disclosure-20261009/)
+is a W3C Community Group report from October 2026. It is not a W3C Standard. It lets
+a page declare, for software to read, how AI was involved in its text:
+
+| Value | Meaning |
+|---|---|
+| `human-only` | No generative AI was involved in producing the text. |
+| `ai-assisted` | AI was involved, and a person reviewed the resulting text before publication. |
+| `ai-autonomous` | AI was involved, and the text was published without human review. |
+
+A page can carry both the tag and a declaration. They cover different things: the tag
+describes the text on a page, and a declaration describes how a whole work was made.
+
+**Do not derive the tag from a meter reading.** Two differences make that unsafe:
+
+- **Scope.** Using AI for a page's HTML, CSS or JavaScript does not count for the tag.
+  A site whose code was generated can score high on Production and still be
+  `human-only` if a person wrote all of its text.
+- **Review.** `ai-assisted` states that a person examined the final text. A
+  Verification level does not say that. At level 4, automated checks did the
+  verifying and the declarer read the checks.
+
+Answer the tag's own two questions instead. Was generative AI involved in producing
+the text? If so, did a person review the result before publication? If you do not
+know, leave the tag out. [INTEGRATION.md](INTEGRATION.md#5a-optional-the-ai-disclosure-html-tag)
+shows where to put it.
 
 ---
 
