@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Illustrative example reading. Headline band: Co-created, Human 50% / AI 50%. Built from five separately assessed stages, each shown as its own teal/violet split bar — Conception 75% human, Structure 50/50, Production 25% human / 75% AI, Curation 75% human, Verification 75% human.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Illustrative example reading. Headline band: Co-created, Human 60% / AI 40%. Built from five separately assessed stages, each shown as its own teal/violet split bar — Conception 75% human, Structure 50/50, Production 25% human / 75% AI, Curation 75% human, Verification 75% human.">
   <!-- brand mark: two-tone square -->
   <rect x="28" y="21" width="7" height="14" rx="1" fill="#2f9e78"/>
   <rect x="35" y="21" width="7" height="14" rx="1" fill="#7d5fe0"/>
@@ -8,10 +8,10 @@
   <text x="28" y="80" font-size="32" font-weight="700" fill="#808080">Co-created</text>
 
   <!-- main share bar -->
-  <rect x="28" y="98" width="252" height="18" rx="4" fill="#2f9e78"/>
-  <rect x="280" y="98" width="252" height="18" rx="4" fill="#7d5fe0"/>
-  <text x="28" y="134" font-size="12.5" font-weight="600" fill="#2f9e78">Human 50%</text>
-  <text x="532" y="134" font-size="12.5" font-weight="600" fill="#7d5fe0" text-anchor="end">50% AI</text>
+  <rect x="28" y="98" width="302.4" height="18" rx="4" fill="#2f9e78"/>
+  <rect x="330.4" y="98" width="201.6" height="18" rx="4" fill="#7d5fe0"/>
+  <text x="28" y="134" font-size="12.5" font-weight="600" fill="#2f9e78">Human 60%</text>
+  <text x="532" y="134" font-size="12.5" font-weight="600" fill="#7d5fe0" text-anchor="end">40% AI</text>
 
   <!-- by-stage caption -->
   <text x="28" y="168" font-size="11" fill="#9aa0aa">By stage — the evidence behind the headline</text>

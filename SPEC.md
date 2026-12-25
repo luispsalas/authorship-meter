@@ -195,6 +195,24 @@ disclosure, so they carry most of the format's credibility.
 > subsumed by `subject.version`/`subject.updated`; keep it if useful, but
 > `assessed_at` — the date of the *assessment* — is the field that governs validity.
 
+### 5.2 Naming people and models (optional)
+
+Two prefixes let software tell a person from a model without guessing from the name.
+They are adapted from the `by` field in Google Cloud's
+[Open Knowledge Format v0.2](https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals/).
+
+| Prefix | Use it for | Example |
+|---|---|---|
+| `human:` | A person, in `declared_by` | `human:Luis Salas` |
+| `ai:` | A model, in `tools` | `ai:claude-opus-5` |
+
+- After `ai:`, use the identifier the provider publishes for the model, since product
+  names change and are written in several ways.
+- Tools that are not models, such as an editor, take no prefix.
+- `declared_by` cannot start with `ai:`. A model can draft an assessment, and a person
+  has to answer for it (§6.1).
+- The component shows the name without the prefix. Plain names stay valid.
+
 ---
 
 ## 6. Provenance and validity
@@ -536,6 +554,8 @@ version it follows.
   boundaries. None of these happened in v1.1.
 - **Minor bump (v1.1 → v1.2)** — additive: the optional `subject.c2pa_manifests`. A
   declaration needs `version: "1.2"` only if it uses that field.
+- **No bump: the name prefixes (§5.2)**. They are a way of writing two text fields that
+  already existed, so they work in a declaration of any version.
 - **Minor bump (v1.0 → v1.1)** — additive: new fields (`assessed_at`,
   `subject.version`, `subject.source`, `subject.updated`, `history`), the provenance
   and placement standards, and the revision model. A v1.0 declaration still renders;

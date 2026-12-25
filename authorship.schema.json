@@ -125,12 +125,13 @@
     },
     "tools": {
       "type": "array",
-      "description": "Models or tools that materially contributed.",
+      "description": "Models or tools that materially contributed. A model may be written as ai:<name> (SPEC §5.2).",
       "items": { "type": "string" }
     },
     "declared_by": {
       "type": "string",
-      "description": "Who made this declaration — the accountable owner. Recommended: surfaced on the card, not buried (SPEC §6.1)."
+      "not": { "pattern": "^ai:" },
+      "description": "Who made this declaration — the accountable owner. Recommended: surfaced on the card, not buried (SPEC §6.1). A person may be written as human:<name>; a model cannot declare (SPEC §5.2)."
     },
     "method": {
       "type": "string",

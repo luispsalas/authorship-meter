@@ -16,7 +16,7 @@
     "curation":     { "level": 1, "note": "Every paragraph rewritten or cut by the author before publication." },
     "verification": { "level": 1, "note": "Author checked all citations and quoted sources." }
   },
-  "tools": ["Claude Opus 5"],
-  "declared_by": "Luis Salas",
+  "tools": ["ai:claude-opus-5"],
+  "declared_by": "human:Luis Salas",
   "method": "self-declared"
 }

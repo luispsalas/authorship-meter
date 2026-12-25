@@ -13,6 +13,10 @@ Adoption and tooling changes since v1.1, not yet a version bump — no change to
 spec, schema, or level→share mapping.
 
 ### Added
+- `tools/make_badges.py` draws each declaration as an SVG image at a fixed address, so a
+  README can show the reading without a copy that goes out of date (INTEGRATION §5).
+- SPEC §5.2: optional `human:` and `ai:` prefixes in `declared_by` and `tools`. The
+  component shows the name without the prefix, and the schema refuses a model as declarer.
 - **Versioned component files**, starting with `authorship-meter-1.2.1.js`, for pages
   that need a component that does not change. `tools/check_component.py` checks that a
   published version is never edited. INTEGRATION §2 explains when to pin.
@@ -53,6 +57,8 @@ spec, schema, or level→share mapping.
   C2PA-style provenance, "assessed vs. validated," and regulatory compliance.
 
 ### Changed
+- The README's example picture and the social preview said 50/50, but the stages they show
+  work out to 60% human and 40% AI. Both now say so.
 - The component asks the server whether the declaration changed on every load, so a
   browser no longer shows an old reading from its own cache.
 - The hosted declaration pages for current projects say what each project is and link to

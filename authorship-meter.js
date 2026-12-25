@@ -1,6 +1,6 @@
 /*!
  * Authorship Meter — a disclosure widget for human/AI contribution.
- * Component 1.2.1 · spec v1.2 · self-contained custom element · no dependencies.
+ * Component 1.2.2 · spec v1.2 · self-contained custom element · no dependencies.
  *
  *   <authorship-meter src="authorship.json"></authorship-meter>
  *
@@ -18,7 +18,7 @@
 (() => {
   // Raise this with any change to the file, and publish a copy under the new version.
   // tools/check_component.py checks both.
-  const VERSION = '1.2.1';
+  const VERSION = '1.2.2';
 
   const METER_HOME = 'https://github.com/luispsalas/authorship-meter';
 
@@ -63,6 +63,9 @@
 
   const esc = (s) =>
     String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /** Drop the optional human: or ai: prefix (SPEC §5.2) for display. */
+  const plain = (name) => String(name).replace(/^(human|ai):/, '');
 
   /** Composite, AI share and band label for a declaration. Exported for reuse. */
   function score(decl) {
@@ -373,7 +376,7 @@
       const prov = `
         <div class="prov">
           <span class="method" title="How this declaration was arrived at (SPEC §6.1).">${esc(methodLabel)}</span>
-          ${d.declared_by ? `<span class="declarer">${esc(d.declared_by)}</span>` : ''}
+          ${d.declared_by ? `<span class="declarer">${esc(plain(d.declared_by))}</span>` : ''}
           <span class="assessed">${assessedText}</span>
           ${stale ? `<span class="stale" title="The work changed after this declaration was assessed.">⚠ predates current version</span>` : ''}
         </div>`;
@@ -387,7 +390,7 @@
         </div>`;
 
       const meta = [
-        d.tools?.length ? `Tools: ${d.tools.map(esc).join(', ')}` : '',
+        d.tools?.length ? `Tools: ${d.tools.map((t) => esc(plain(t))).join(', ')}` : '',
         d.weights?.profile && d.weights.profile !== 'equal' ? `${esc(d.weights.profile)} weighting` : '',
       ].filter(Boolean).join(' · ');
 

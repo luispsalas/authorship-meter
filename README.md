@@ -4,7 +4,7 @@ An at-a-glance scale for how much of a piece of work came from a person and how
 much from an AI model — built from a structured, LLM-assisted assessment across
 the stages of the process, not a single guessed number.
 
-![Illustrative example reading: headline band "Co-created", Human 50% / AI 50%, above five separately assessed stages — Conception, Structure, Production, Curation, Verification — each drawn as its own teal-human / violet-AI split bar, so the mix at each stage is visible rather than folded into one guess.](assets/authorship-example.svg)
+![Illustrative example reading: headline band "Co-created", Human 60% / AI 40%, above five separately assessed stages — Conception, Structure, Production, Curation, Verification — each drawn as its own teal-human / violet-AI split bar, so the mix at each stage is visible rather than folded into one guess.](assets/authorship-example.svg)
 
 **[Live demo](https://luispsalas.github.io/authorship-meter/)** · [Add it to your project](#add-it-to-your-project) · [Spec](SPEC.md)
 

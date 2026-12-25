@@ -37,7 +37,7 @@ exists to prevent. Link to the live page; let it be the single source of truth.
 Three ways to load the component:
 
 - **Link** to the published copy: `https://luispsalas.github.io/authorship-meter/authorship-meter.js`
-- **Pin** a version: `https://luispsalas.github.io/authorship-meter/authorship-meter-1.2.1.js`
+- **Pin** a version: `https://luispsalas.github.io/authorship-meter/authorship-meter-1.2.2.js`
 - **Vendor** a copy into the consuming repo.
 
 **Recommendation while the spec is pre-1.0-stable: link.** Fixes and improvements
@@ -90,6 +90,7 @@ untouched, and works the same for a repo whose only face is a README.
 ```
 authorship-meter/declarations/<project>.json   ← the declaration (single source of truth)
 authorship-meter/declarations/<project>.html   ← the "badge" page: renders the meter + a back-link
+authorship-meter/declarations/<project>.svg    ← a picture of the reading, for READMEs (§5)
 ```
 Served at `https://luispsalas.github.io/authorship-meter/declarations/<project>.html`.
 
@@ -168,6 +169,25 @@ declaration — how much came from a human vs. an AI model, by process stage.
 Self-assessed by the author (with LLM assistance) and re-issued whenever the
 project changes materially.
 ```
+
+### A picture of the reading
+
+A README can also show the reading as an image.
+[`tools/make_badges.py`](tools/make_badges.py) draws one from each declaration, and the
+file sits beside it at an address that does not change:
+
+```markdown
+[![Authorship Meter reading for <project>](https://luispsalas.github.io/authorship-meter/declarations/<project>.svg)](https://luispsalas.github.io/authorship-meter/declarations/<project>.html)
+```
+
+- **Link to the hosted image** instead of copying it into your repo. When the declaration
+  is re-assessed and the image regenerated, every page that links to it follows. GitHub
+  keeps its own copy of images, so a README can take a while to catch up.
+- **Leave the reading out of the alt text,** because that text will not update.
+- **Run `python3 tools/make_badges.py --check` before publishing.** It fails if a
+  declaration changed and its image did not.
+- **For a declaration you host yourself,** run
+  `python3 tools/make_badges.py path/to/authorship.json`. The image is written next to it.
 
 ---
 
