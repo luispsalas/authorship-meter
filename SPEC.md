@@ -277,6 +277,12 @@ declaration is replaced. The past lives in version control (and optionally in
 it requires weighting each revision by size, which is unreproducible — the same
 failure that ruled out raw percentages.)
 
+C2PA protects the past of a file in a similar way. Information can be removed from a
+file's earlier record, but the new record must list what was removed, and the log of
+actions cannot be removed at all
+([C2PA 2.5, "Redaction of Assertions"](https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html#_redaction_of_assertions)).
+A replaced declaration deserves the same care: the old one stays findable.
+
 **Material change — triggers re-assessment:**
 
 | Re-assess | Do not re-assess |
@@ -355,6 +361,12 @@ headline. Custom weights are permitted; undisclosed custom weights are not.
   probability. It's a structured assessment — usually LLM-produced against the
   criteria in `ASSESSMENT.md`, then confirmed by a human — not a machine signal
   extracted from the content itself (§11.2).
+- **Not evidence of understanding.** A declaration says how a work was made. It does
+  not show that the declarer understands the work or could do it unaided. In a
+  [four-year interview study](https://arxiv.org/abs/2612.09002) (preprint) of 21
+  university teachers in China, disclosure statements and process logs helped at first.
+  By the last year, teachers reported that students were using several models to write,
+  check and revise, and that those records no longer showed what a student knew.
 - **Not a regulatory compliance mechanism.** It does not satisfy the EU AI Act's
   Article 50 or equivalent transparency mandates — those require a machine-embedded,
   provider-side mark, and a declaration under this format is a voluntary,
@@ -433,7 +445,18 @@ The two are **complementary, not competing**. A detection hit can *corroborate*
 part of a declaration — for example, confirming a specific tool was involved in
 Production — but it cannot replace the process account a declaration provides, and
 its absence proves nothing (a person may have used a tool that leaves no detectable
-signal, or edited the output past the point of detection). Where both exist for the
+signal, or edited the output past the point of detection). A mark can also be lost on
+the way: in [tests of speech watermarks](https://arxiv.org/abs/2612.29798) (preprint),
+the audio coding on one kind of phone route removed most marks of acceptable quality.
+
+A hit is not proof either. [An audit of seven published text-watermark
+rules](https://arxiv.org/abs/2612.29805) (preprint) ran them on writing from before AI
+chatbots. One rule wrongly flagged about one program in fifty and one essay in a
+hundred, against a stated rate of one in seven hundred. The authors advise treating a
+flag as a reason to review. The same applies here: a flag is a reason to ask about a
+declaration, and does not overturn it.
+
+Where both exist for the
 same work, treat detection as objective, per-artifact evidence and the declaration
 as the human-declared narrative that gives it context.
 
@@ -477,6 +500,29 @@ Answer the tag's own two questions instead. Was generative AI involved in produc
 the text? If so, did a person review the result before publication? If you do not
 know, leave the tag out. [INTEGRATION.md](INTEGRATION.md#5a-optional-the-ai-disclosure-html-tag)
 shows where to put it.
+
+### 11.5 IBM's AI Attribution Toolkit
+
+The [AI Attribution Toolkit](https://aiattribution.github.io/) from IBM Research is the
+closest format to this one. It is in beta. A short form produces a one-line statement
+such as "AIA Primarily AI, New content, Human-initiated, Reviewed", inspired by
+Creative Commons licenses. It builds on
+[a survey of 155 knowledge workers](https://doi.org/10.1145/3706598.3713522), who gave
+AI different amounts of credit depending on the type of contribution, its size and who
+took the initiative.
+
+| | AI Attribution Toolkit | Authorship Meter |
+|---|---|---|
+| **How much was AI** | One value of five, for the whole work | A level for each of five stages, combined into one reading |
+| **What AI did** | Style edits, content edits or new content | Shown by the stage, with a note for each |
+| **Who started it** | Human or AI | Not recorded as a field. Conception covers whose idea it was |
+| **Human review** | Reviewed or not reviewed | Four levels, since a person always signs off (§3.1) |
+| **How it is decided** | The author picks from a list | Assessed against written criteria, then confirmed by the author |
+| **Form** | Text or image that can be pasted anywhere | A data file with a date and version, shown by a component |
+
+The toolkit is quicker and works in print. The meter asks for more and records why each
+level was chosen. A work can carry both. Fill in each one separately, since the
+categories do not map onto each other.
 
 ---
 

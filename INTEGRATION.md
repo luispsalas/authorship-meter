@@ -34,18 +34,26 @@ exists to prevent. Link to the live page; let it be the single source of truth.
 
 ## 2. Link the component, don't vendor it (for now)
 
-Two ways to load `authorship-meter.js`:
+Three ways to load the component:
 
 - **Link** to the published copy: `https://luispsalas.github.io/authorship-meter/authorship-meter.js`
+- **Pin** a version: `https://luispsalas.github.io/authorship-meter/authorship-meter-1.2.1.js`
 - **Vendor** a copy into the consuming repo.
 
 **Recommendation while the spec is pre-1.0-stable: link.** Fixes and improvements
 (like the v1.1 provenance work) land automatically in every project that links,
 with no manual resync. The tradeoff is a live external dependency — if that URL
 ever moves or the component ships a breaking change, linked pages are affected
-immediately. Revisit vendoring (a pinned copy per project) once the component
-reaches a stable release; note that decision in the consuming project's own
-context file when you make it.
+immediately.
+
+**Pin when a page must not change without you.** A versioned file is never edited after
+it is published, so the page keeps the same component until you change the address. The
+cost is that fixes and new fields do not arrive by themselves. Vendoring adds one thing
+to that: the page no longer depends on this site being up.
+
+**How long an update takes.** GitHub Pages lets browsers keep a file for ten minutes, so
+a linked page can show the old component for that long. Since component 1.2.1, the
+browser checks with the server for a newer declaration on every load.
 
 ---
 
@@ -215,3 +223,46 @@ GitHub Pages. It was the first project to adopt the meter, in August 2026.
 
 The [field report](feedback/live-visuals-integration.md) covers what worked and what
 caused friction.
+
+---
+
+## 7. Optional: notice when the work has moved on
+
+A declaration goes out of date when the work changes in a way that would move a level
+(SPEC §7). No script can judge that, but it can count what changed and remind you to
+look. [`tools/check_drift.py`](tools/check_drift.py) compares `subject.version` with the
+current commit. Copy it into your project and run it there:
+
+```bash
+python3 tools/check_drift.py https://luispsalas.github.io/authorship-meter/declarations/<project>.json
+```
+
+It needs `subject.version` to contain a commit, a tag or a date. To run it on GitHub
+each month:
+
+```yaml
+name: Authorship check
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: python3 tools/check_drift.py <declaration URL> --max-lines 2000 -- src docs
+```
+
+- **Choose the limit for your project.** With `--max-lines`, the job fails above that
+  number, and GitHub reports the failure. Without it, the script only reports.
+- **Name the folders that hold the work,** after `--`. Lock files and build output would
+  inflate the count.
+- **A failure is a question.** If no level would move, raise the limit and keep the
+  declaration as it is.
+- **Avoid running it on every pull request.** Most changes do not affect a declaration,
+  and a check that fails all the time gets ignored.

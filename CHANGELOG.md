@@ -13,6 +13,15 @@ Adoption and tooling changes since v1.1, not yet a version bump — no change to
 spec, schema, or level→share mapping.
 
 ### Added
+- **Versioned component files**, starting with `authorship-meter-1.2.1.js`, for pages
+  that need a component that does not change. `tools/check_component.py` checks that a
+  published version is never edited. INTEGRATION §2 explains when to pin.
+- `tools/check_drift.py` and INTEGRATION §7: a reminder, run by hand or on a schedule,
+  that a project has changed since its declaration was assessed.
+- SPEC §11.5 compares the format with IBM's AI Attribution Toolkit.
+- SPEC §10 says a declaration is not evidence of understanding, and §11.2 cites recent
+  measurements of how watermark detection fails in both directions.
+- SPEC §7 cites C2PA's rule that a removal from a file's record must itself be recorded.
 - SPEC §4.3 explains what the percentage means and answers the case against
   percentages made by a W3C community group.
 - SPEC §11.4 and INTEGRATION §5a cover the group's `ai-disclosure` HTML tag: how it
@@ -44,12 +53,14 @@ spec, schema, or level→share mapping.
   C2PA-style provenance, "assessed vs. validated," and regulatory compliance.
 
 ### Changed
+- The component asks the server whether the declaration changed on every load, so a
+  browser no longer shows an old reading from its own cache.
+- The hosted declaration pages for current projects say what each project is and link to
+  the meter.
 - "About this scale" link (`METER_HOME`) now points at the repository rather than the
   Pages demo gallery, so it lands on the scale's definition.
-- The embedded component script is loaded with a cache-busting query (`?v=…`) so a
-  fix to the linked `authorship-meter.js` propagates instead of being served stale
-  from the Pages cache. (A more durable fix — versioned filenames — is on the
-  backlog.)
+- The demo and the hosted declaration pages load a versioned component file. This
+  replaces the `?v=…` query they used to avoid stale copies.
 - README restructured: "What this is not" now follows "Why it matters" directly (its
   natural counterpart), and "Add it to your project" absorbed "Getting a declaration
   assessed" into one three-step flow (assess → confirm → publish the badge).

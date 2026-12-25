@@ -50,7 +50,8 @@ substitute for regulatory compliance, is in
 A W3C community group has also proposed an HTML tag that tells software how AI was
 involved in a page's text. A page can carry both, but the tag's value cannot be read
 off the meter. [SPEC §11.4](SPEC.md#114-the-ai-disclosure-html-tag) explains the
-difference.
+difference. IBM's AI Attribution Toolkit is the closest format to this one, and
+[SPEC §11.5](SPEC.md#115-ibms-ai-attribution-toolkit) compares the two.
 
 ---
 
@@ -66,6 +67,8 @@ difference.
 - **Not a watermark or a detector.** It doesn't scan content and output a
   probability — it's an assessment against written criteria, confirmed by a
   person, not a signal extracted from the artifact itself.
+- **Not evidence of understanding.** It says how a work was made, and does not show
+  what its author knows ([SPEC §10](SPEC.md#10-what-this-format-is-not)).
 - **Not a regulatory compliance mechanism.** A provider-side watermark can
   satisfy transparency mandates like the EU AI Act's Article 50; a voluntary
   disclosure under this format does not, and shouldn't be represented as if it

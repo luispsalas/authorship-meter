@@ -1,6 +1,6 @@
 /*!
  * Authorship Meter — a disclosure widget for human/AI contribution.
- * Spec v1.2 · self-contained custom element · no dependencies.
+ * Component 1.2.1 · spec v1.2 · self-contained custom element · no dependencies.
  *
  *   <authorship-meter src="authorship.json"></authorship-meter>
  *
@@ -16,6 +16,10 @@
  *   open     — start with stage detail expanded (full mode default)
  */
 (() => {
+  // Raise this with any change to the file, and publish a copy under the new version.
+  // tools/check_component.py checks both.
+  const VERSION = '1.2.1';
+
   const METER_HOME = 'https://github.com/luispsalas/authorship-meter';
 
   const STAGES = [
@@ -311,7 +315,7 @@
 
     async #load(src) {
       try {
-        const res = await fetch(src);
+        const res = await fetch(src, { cache: 'no-cache' }); // ask the server whether the declaration changed
         if (!res.ok) throw new Error(res.status);
         this.#data = await res.json();
         this.#render();
