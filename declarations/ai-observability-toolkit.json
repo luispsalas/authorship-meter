@@ -1,0 +1,40 @@
+{
+  "version": "1.1",
+  "subject": {
+    "name": "AI Observability Toolkit",
+    "type": "site",
+    "url": "https://github.com/luispsalas/ai-observability-toolkit",
+    "source": "https://github.com/luispsalas/ai-observability-toolkit",
+    "version": "1575aa7",
+    "updated": "2026-12-25"
+  },
+  "assessed_at": "2026-12-25",
+  "stages": {
+    "conception": {
+      "level": 3,
+      "note": "The author started the project from an earlier catalog of 42 metrics, set its purpose and its boundaries with sibling projects, and chose what to work on; the model proposed many of the later metrics and pages."
+    },
+    "structure": {
+      "level": 4,
+      "note": "The model proposed the areas, the crosswalk format, the evidence records and the outline of most pages, usually as options with a recommendation, and the author chose."
+    },
+    "production": {
+      "level": 4,
+      "note": "The model wrote the pages, data, links and checking scripts from the author's requests and decisions, starting from the metric cards of the earlier catalog."
+    },
+    "curation": {
+      "level": 4,
+      "note": "The model ran the revision passes; the author decided what to add, merge or leave out, and set the rules on style and scope."
+    },
+    "verification": {
+      "level": 4,
+      "note": "Scripts check quotations, links and counts, and the model reads the sources, often in part; the author approves each release, mostly from a summary and not by rereading every line."
+    }
+  },
+  "tools": [
+    "Claude Opus 5.6 (Anthropic)",
+    "Claude Opus 5.5 (Anthropic)"
+  ],
+  "declared_by": "Luis Salas",
+  "method": "llm-assisted"
+}
